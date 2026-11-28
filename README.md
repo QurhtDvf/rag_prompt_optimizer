@@ -80,9 +80,9 @@ L = λ_router · L_router + λ_selector · L_selector + λ_compressor · L_compr
 
 Compressor用CSVは、さらに `role` と `protected`（0 / 1）が必要です。
 分割は `qid` 単位で自動的に行います。同じ文書が学習と評価にまたがらないように、`qid` を設計してください。
-1 は、圧縮で削ってはいけない情報です。通常は system・instruction・user（質問文）の行です。
-0 は、削ってよい情報です。通常は history と retrieved_context の行です。
-protected=1 の行は、学習の損失の重みが0になります。学習で「残すかどうか」を判定させず、常に残すルールで扱うためです。評価でも、保護対象は対象外です。
+- 1 は、圧縮で削ってはいけない情報です。通常は system・instruction・user（質問文）の行です。
+- 0 は、削ってよい情報です。通常は history と retrieved_context の行です。
+- protected=1 の行は、学習の損失の重みが0になります。学習で「残すかどうか」を判定させず、常に残すルールで扱うためです。評価でも、保護対象は対象外です。
 
 ## 成果物（ZIP）
 
