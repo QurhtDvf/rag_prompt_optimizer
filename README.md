@@ -61,9 +61,9 @@ L = λ_router · L_router + λ_selector · L_selector + λ_compressor · L_compr
 | 文章 | Recall@k、Precision@k、nDCG@k、MRR、AUC |
 | プロンプト情報 | AUC、予算ごとの必要情報の保持率（ランダム選択との比較付き）、トークン削減率、保護対象の保持率 |
 
-## 使い方（Colab）
+## 使い方
 
-1. `rag_prompt_optimizer_v3_cross_colab.ipynb` をColabで開きます。GPUランタイムを推奨します。
+1. GPUランタイムを推奨します。
 2. 上から順に実行します。最後に成果物のZIPがダウンロードされます。
 3. 実データを使う場合は `USE_REAL_CSV=True` にして、3つのCSVを用意します。
 
