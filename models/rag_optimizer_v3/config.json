@@ -1,0 +1,35 @@
+{
+  "model_name": "RAG Prompt Optimizer V3",
+  "vocab_size": 1803,
+  "pad_token_id": 0,
+  "d_model": 512,
+  "n_head": 8,
+  "n_layers": 4,
+  "ffn_dim": 2048,
+  "max_len": 192,
+  "input_format": "[CLS] query [SEP] unit [SEP] (tokenizer pair encoding, truncated to max_len)",
+  "inputs": [
+    "input_ids",
+    "attention_mask"
+  ],
+  "outputs": [
+    "router_logit",
+    "selector_logit",
+    "compressor_logit",
+    "matcher_logit"
+  ],
+  "output_usage": {
+    "router_logit": "ファイルカード（[file] ...）のランキング",
+    "selector_logit": "文（[sentence] ...）のランキング",
+    "compressor_logit": "プロンプト情報（[role] ...）の保持判定",
+    "matcher_logit": "過去プロンプト（[prompt] ...）の再利用判定"
+  },
+  "train_mode": "joint",
+  "lambdas": {
+    "router": 1.0,
+    "selector": 1.0,
+    "compressor": 1.0,
+    "matcher": 1.0
+  },
+  "tokenizer": "ByteLevel BPE; not identical to OpenAI or Anthropic tokenizers"
+}
